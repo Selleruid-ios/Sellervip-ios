@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIP AIM MENU PANEL</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Rajdhani:wght@500;700&display=swap');
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #0f0f13;
+            background-image: radial-gradient(circle at 50% 0%, #1a1a2e 0%, #0f0f13 70%);
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .panel-container {
+            background: rgba(20, 20, 25, 0.85);
+            width: 400px;
+            padding: 40px 30px;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(0, 255, 204, 0.2), inset 0 0 10px rgba(0, 255, 204, 0.1);
+            border: 1px solid rgba(0, 255, 204, 0.3);
+            backdrop-filter: blur(10px);
+            position: relative;
+        }
+
+        .panel-container::before {
+            content: '';
+            position: absolute;
+            top: -2px; left: -2px; right: -2px; bottom: -2px;
+            background: linear-gradient(45deg, #00ffcc, #ff00ff, #00ffcc);
+            z-index: -1;
+            border-radius: 16px;
+            animation: gradient-glow 3s linear infinite;
+            opacity: 0.5;
+        }
+
+        @keyframes gradient-glow {
+            0% { filter: hue-rotate(0deg); }
+            100% { filter: hue-rotate(360deg); }
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 28px;
+            color: #00ffcc;
+            text-shadow: 0 0 10px #00ffcc;
+            letter-spacing: 2px;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #b3b3b3;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 12px 15px;
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid #333;
+            color: #fff;
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            border-radius: 5px;
+            outline: none;
+            transition: all 0.3s ease;
+        }
+
+        .input-group input:focus, .input-group select:focus {
+            border-color: #00ffcc;
+            box-shadow: 0 0 10px rgba(0, 255, 204, 0.3);
+        }
+
+        .btn-submit {
+            width: 100%;
+            padding: 15px;
+            background: transparent;
+            border: 2px solid #00ffcc;
+            color: #00ffcc;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 18px;
+            font-weight: bold;
+            text-transform: uppercase;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+
+        .btn-submit:hover {
+            background: #00ffcc;
+            color: #000;
+            box-shadow: 0 0 20px #00ffcc;
+        }
+
+        /* Hiệu ứng Loading */
+        .loader-container {
+            display: none;
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid rgba(0, 255, 204, 0.2);
+            border-top: 5px solid #00ffcc;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 15px auto;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader-text {
+            color: #00ffcc;
+            font-size: 18px;
+            animation: pulse 1.5s infinite;
+        }
+
+        @keyframes pulse {
+            0% { opacity: 0.5; }
+            50% { opacity: 1; }
+            100% { opacity: 0.5; }
+        }
+
+        /* Khu vực Kết quả */
+        .result-box {
+            display: none;
+            margin-top: 25px;
+            padding: 20px;
+            background: rgba(0, 255, 204, 0.1);
+            border-left: 4px solid #00ffcc;
+            border-radius: 5px;
+            animation: fadeIn 0.5s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .result-box h3 {
+            color: #00ffcc;
+            margin-bottom: 15px;
+            font-family: 'Orbitron', sans-serif;
+        }
+
+        .result-box p {
+            font-size: 18px;
+            margin-bottom: 8px;
+        }
+
+        .result-box span {
+            color: #00ffcc;
+            font-weight: bold;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="panel-container">
+        <div class="header">
+            <h1>SYSTEM PANEL</h1>
+        </div>
+
+        <div id="form-section">
+            <div class="input-group">
+                <label>Select Aim Type</label>
+                <select id="aimType">
+                    <option value="Aim Neck">🎯 Aim Neck</option>
+                    <option value="Aim Drag">🚀 Aim Drag</option>
+                    <option value="Aimbody">🔫 Aimbody</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Player UID</label>
+                <input type="text" id="playerUid" placeholder="Nhập UID của bạn..." autocomplete="off">
+            </div>
+
+            <div class="input-group">
+                <label>License Key (4H/8H/24H/VIP)</label>
+                <input type="text" id="licenseKey" placeholder="Dán key vào đây..." autocomplete="off">
+            </div>
+
+            <button class="btn-submit" onclick="startInjection()">Duyệt Key</button>
+        </div>
+
+        <div class="loader-container" id="loader">
+            <div class="spinner"></div>
+            <div class="loader-text">Đang kết nối server & duyệt Key...</div>
+        </div>
+
+        <div class="result-box" id="resultBox">
+            <h3>✔️ KÍCH HOẠT THÀNH CÔNG</h3>
+            <p>UID: <span id="resUid"></span></p>
+            <p>Chức năng: <span id="resAim"></span></p>
+            <p>Ngày kích hoạt: <span id="resDate"></span></p>
+            <p>Trạng thái: <span style="color: #00ff00;">Active Online</span></p>
+        </div>
+    </div>
+
+    <script>
+        function startInjection() {
+            // Lấy dữ liệu từ input
+            const aimType = document.getElementById('aimType').value;
+            const uid = document.getElementById('playerUid').value.trim();
+            const key = document.getElementById('licenseKey').value.trim();
+
+            // Kiểm tra xem đã nhập đủ chưa
+            if (!uid || !key) {
+                alert("Vui lòng nhập đầy đủ UID và Key trước khi duyệt!");
+                return;
+            }
+
+            // Ẩn form và hiện Loading
+            document.getElementById('form-section').style.display = 'none';
+            document.getElementById('loader').style.display = 'block';
+
+            // Cài đặt thời gian chờ 3 giây (3000 milliseconds)
+            setTimeout(() => {
+                // Ẩn loading
+                document.getElementById('loader').style.display = 'none';
+
+                // Lấy ngày giờ hiện tại
+                const today = new Date();
+                const dateString = today.toLocaleDateString('vi-VN') + " - " + today.toLocaleTimeString('vi-VN');
+
+                // Gán dữ liệu vào bảng kết quả
+                document.getElementById('resUid').innerText = uid;
+                document.getElementById('resAim').innerText = aimType;
+                document.getElementById('resDate').innerText = dateString;
+
+                // Hiển thị bảng kết quả
+                document.getElementById('resultBox').style.display = 'block';
+            }, 3000);
+        }
+    </script>
+</body>
+</html>
